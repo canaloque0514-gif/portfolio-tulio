@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255, 0, 128, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+  color: white;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(0deg, rgba(255, 0, 128, 0.02) 0px, transparent 1px, transparent 70px),
+    repeating-linear-gradient(90deg, rgba(255, 0, 128, 0.02) 0px, transparent 1px, transparent 70px);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 0, 128, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff0080 0%, #00ffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  background: rgba(255, 0, 128, 0.1);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  color: #ff0080;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+  filter: drop-shadow(0 0 8px #ff0080);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+.main {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.metricCard {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px) saturate(180%);
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.metricCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff0080, #00ffff);
+}
+
+.metricCard:hover {
+  border-color: rgba(255, 0, 128, 0.3);
+  transform: translateY(-10px);
+  box-shadow: 0 24px 60px rgba(255, 0, 128, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 8px 16px rgba(255, 0, 128, 0.4));
+  transition: all 0.5s;
+}
+
+.metricCard:hover .icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.metricCard h3 {
+  font-size: 3rem;
+  margin: 0;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff0080 0%, #00ffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -2px;
+}
+
+.metricCard p {
+  margin: 0.5rem 0;
+  color: #999;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.growth {
+  color: #00ff88;
+  font-size: 1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.neutral {
+  color: #666;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chartSection {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px) saturate(180%);
+  padding: 3rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 3rem;
+}
+
+.chartSection h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, #ffffff 0%, #ff0080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 350px;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+.bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.barFill {
+  width: 100%;
+  background: linear-gradient(to top, #ff0080, #00ffff);
+  border-radius: 16px 16px 0 0;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1rem;
+  box-shadow: 0 -8px 30px rgba(255, 0, 128, 0.4);
+}
+
+.bar:hover .barFill {
+  background: linear-gradient(to top, #ff0080, #00ff88);
+  transform: scaleY(1.08);
+  box-shadow: 0 -12px 40px rgba(255, 0, 128, 0.6);
+}
+
+.barValue {
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.barLabel {
+  color: #999;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.recentActivity {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px) saturate(180%);
+  padding: 3rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.recentActivity h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, #ffffff 0%, #ff0080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.activityItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #ff0080, #00ffff);
+  transform: scaleY(0);
+  transition: transform 0.3s;
+}
+
+.activityItem:hover::before {
+  transform: scaleY(1);
+}
+
+.activityItem:hover {
+  border-color: rgba(255, 0, 128, 0.3);
+  transform: translateX(12px);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 12px 36px rgba(255, 0, 128, 0.2);
+}
+
+.activityIcon {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 12px rgba(255, 0, 128, 0.3));
+}
+
+.activityItem div {
+  flex: 1;
+}
+
+.activityItem p {
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.activityItem small {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.activityMetric {
+  font-weight: 800;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.2), rgba(0, 255, 255, 0.2));
+  border-radius: 50px;
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  background: linear-gradient(135deg, #ff0080 0%, #00ffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart {
+    height: 250px;
+  }
+  
+  .main {
+    padding: 2rem 1rem;
+  }
+}

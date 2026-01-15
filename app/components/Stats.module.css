@@ -1,0 +1,31 @@
+.stats {
+  padding: 4rem 0;
+  background: var(--bg-light);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+}
+
+.statCard {
+  text-align: center;
+}
+
+.statCard h3 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--accent);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.statCard p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}

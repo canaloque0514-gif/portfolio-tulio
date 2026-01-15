@@ -1,0 +1,102 @@
+.projects {
+  padding: 6rem 0;
+  background: var(--bg-light);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 3rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.projectsGrid {
+  display: grid;
+  gap: 2rem;
+}
+
+.projectCard {
+  background: var(--bg-dark);
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.projectCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.3s;
+}
+
+.projectCard:hover::before {
+  transform: scaleY(1);
+}
+
+.projectCard:hover {
+  border-color: var(--accent);
+}
+
+.projectNumber {
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(0, 255, 136, 0.1);
+  margin-bottom: 1rem;
+}
+
+.projectCard h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.projectCard p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.projectTags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.projectTags span {
+  padding: 0.4rem 1rem;
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.projectLinks {
+  display: flex;
+  gap: 1rem;
+}
+
+.projectLink {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.projectLink:hover {
+  color: var(--accent-hover);
+  transform: translateX(5px);
+}
